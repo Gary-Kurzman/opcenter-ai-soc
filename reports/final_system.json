@@ -1,0 +1,71 @@
+{
+  "checkpoint": "CAP_final",
+  "layers": [
+    "supervised detector, hardened model served (CM5)",
+    "L9 behavioral context",
+    "CM4 CTI enrichment"
+  ],
+  "serving": {
+    "served": {
+      "model": "hardened",
+      "source": "a2_build/cm5_hardened_detector.json",
+      "sha256": "7566544334fb2838961a9068dd02bd1c47d6e2b89652d8da36f4bde26a533656",
+      "threshold": 0.0018793814815580845
+    },
+    "shadow": {
+      "model": "baseline",
+      "source": "lesson06_outputs/lesson06_detector.json",
+      "sha256": "ff8ce50d8d848d22d2a4e2a0307e026275039074998528e67cb7d002e5d1805c",
+      "threshold": 0.00044171608169563115
+    },
+    "decision_record": "cm5_version.json",
+    "rollback_rule": "switch serving to the baseline model if fresh trusted labels show the hardened model's recall at a 1 percent false-positive rate below the baseline model's, or more caught threats lost to the Lesson 12 attack"
+  },
+  "detector": {
+    "role": "Lesson 6 baseline",
+    "source": "lesson06_outputs/lesson06_detector.json",
+    "sha256": "ff8ce50d8d848d22d2a4e2a0307e026275039074998528e67cb7d002e5d1805c"
+  },
+  "a3_handoff": {
+    "cm3_version.json": "676058239b7c0b91529373d7bfb2d4d8bc95fe6518569a0f2cf2680fd420967b",
+    "ueba_version.json": "5bcb882f062eacd700e1070225d5e7f65daf2428a945b3069bde711af9be749f",
+    "cm4_version.json": "92c758af54a99c08cb5bcc67b556c124971fa796b3149889afc8d51760112d07"
+  },
+  "cm3_deployment_approved": false,
+  "hardening": "Lesson 13 adversarial training with full training; evasion residual disclosed",
+  "governance": "L15 bias audit + governance memo",
+  "throughput": {
+    "alerts_per_day": 8003,
+    "flagged_per_day": 60,
+    "shadow_flagged_per_day": 105
+  },
+  "held_scoreboard": {
+    "model": "hardened",
+    "recall_at_1pct_fpr": 1.0,
+    "pr_auc": 0.599,
+    "note": "unchanged by deployment"
+  },
+  "compromise_demonstration": {
+    "predictions_file": "compromise_predictions.parquet",
+    "predictions_sha256": "b7775b8b0b2069459f9f2ed8786dd174d7e0e9e9d23362d3312d411a17600677",
+    "predictions_frozen_before_answer_key": true,
+    "scored_by": "instructor, after hand-in",
+    "cases_caught": null,
+    "cases_evaluated": null,
+    "artifact": null
+  },
+  "optional_extension": "Lesson 14 agent tool contract (extra credit, up to 2 points)",
+  "artifacts": [
+    "adversarial_evaluation.json",
+    "compromise_predictions.json",
+    "compromise_predictions.parquet",
+    "deployment_brief.md",
+    "drift.json",
+    "final_system.json",
+    "governance_memo.md",
+    "group_audit.json",
+    "group_audit_flags.parquet",
+    "model_card.md"
+  ],
+  "human_gate": "every consequential action is human-gated; the model proposes, a person disposes"
+}

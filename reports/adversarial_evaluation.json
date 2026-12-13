@@ -1,0 +1,75 @@
+{
+  "checkpoint": "CM5_adversarial",
+  "target": "Lesson 6 supervised SIEM detector (pinned by A2b as CM2)",
+  "target_source": "lesson06_outputs/lesson06_detector.json",
+  "target_sha256": "ff8ce50d8d848d22d2a4e2a0307e026275039074998528e67cb7d002e5d1805c",
+  "attack": "Lesson 12 feature-space evasion",
+  "attacker_controllable_features": [
+    "host_hr_rate",
+    "host_rate_dev",
+    "host_cat_count",
+    "host_cat_rare",
+    "user_cat_firstseen"
+  ],
+  "budget": 4,
+  "lesson12_report": "lesson12_attack_report.json",
+  "lesson13_export": "opcenter_20261202T010710254936Z",
+  "full_training": true,
+  "attack_success_rate": {
+    "undefended": 0.727,
+    "hardened": 0.727
+  },
+  "attack_success_rate_lesson12": {
+    "feature_space_any_feature": 1.0,
+    "feature_space_controllable": 0.7273,
+    "problem_space_paced": 0.5455
+  },
+  "problem_space_success_rate": 0.5455,
+  "paired_scoreboard": [
+    {
+      "target": "baseline",
+      "cohort_n": 11,
+      "initially_caught": 11,
+      "initial_misses": 0,
+      "attack_flips": 8,
+      "final_miss_fraction": 0.7272727273,
+      "recall_at_1pct_fpr": 1.0,
+      "pr_auc": 0.4451510666,
+      "operating_fpr": 0.00934463
+    },
+    {
+      "target": "hardened",
+      "cohort_n": 11,
+      "initially_caught": 11,
+      "initial_misses": 0,
+      "attack_flips": 8,
+      "final_miss_fraction": 0.7272727273,
+      "recall_at_1pct_fpr": 1.0,
+      "pr_auc": 0.5992424242,
+      "operating_fpr": 0.0062920508
+    }
+  ],
+  "clean_scoreboard": {
+    "undefended": {
+      "recall_at_1pct_fpr": 1.0,
+      "pr_auc": 0.445
+    },
+    "hardened": {
+      "recall_at_1pct_fpr": 1.0,
+      "pr_auc": 0.599
+    }
+  },
+  "second_probe": {
+    "baseline": {
+      "caught": 11,
+      "flips": 10
+    },
+    "hardened": {
+      "caught": 11,
+      "flips": 8
+    }
+  },
+  "served_model": "hardened",
+  "shadow_model": "baseline",
+  "finding": "adversarial training with full training kept clean recall and did not reduce the Lesson 12 attack; the evasion residual stays open and defense in depth is required"
+}

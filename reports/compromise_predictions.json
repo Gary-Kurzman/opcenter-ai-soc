@@ -1,0 +1,63 @@
+{
+  "checkpoint": "CAP_predictions",
+  "frozen_before_answer_key": true,
+  "predictions_file": "compromise_predictions.parquet",
+  "predictions_sha256": "b7775b8b0b2069459f9f2ed8786dd174d7e0e9e9d23362d3312d411a17600677",
+  "served_model": "hardened",
+  "served_model_sha256": "7566544334fb2838961a9068dd02bd1c47d6e2b89652d8da36f4bde26a533656",
+  "counts": {
+    "supervised_alerts": 1813,
+    "periodic_flows": 2400,
+    "service_cti_flows": 2,
+    "compromised_accounts": 5,
+    "auth_campaign_accounts": 40,
+    "service_identities": 1
+  },
+  "auth_evidence": [
+    {
+      "account": "case-b22e66",
+      "portal_failures": 130,
+      "compromise_events": 1,
+      "first_compromise": "2026-06-08T09:00:00.000Z",
+      "decision": "likely compromised: review"
+    },
+    {
+      "account": "case-2df018",
+      "portal_failures": 127,
+      "compromise_events": 1,
+      "first_compromise": "2026-06-10T01:00:00.000Z",
+      "decision": "likely compromised: review"
+    },
+    {
+      "account": "case-8a0290",
+      "portal_failures": 123,
+      "compromise_events": 1,
+      "first_compromise": "2026-06-10T02:00:00.000Z",
+      "decision": "likely compromised: review"
+    },
+    {
+      "account": "case-1f208e",
+      "portal_failures": 116,
+      "compromise_events": 1,
+      "first_compromise": "2026-06-10T14:00:00.000Z",
+      "decision": "likely compromised: review"
+    },
+    {
+      "account": "case-15d2c1",
+      "portal_failures": 142,
+      "compromise_events": 1,
+      "first_compromise": "2026-06-10T04:00:00.000Z",
+      "decision": "likely compromised: review"
+    }
+  ],
+  "service_evidence": [
+    {
+      "identity": "case-2b876c",
+      "matched_flows": 2,
+      "bytes_out": 186900,
+      "off_allowlist_events": 25,
+      "first_seen": "2026-06-25T02:00:00.000Z",
+      "decision": "escalate: behavior + verified CTI"
+    }
+  ]
+}

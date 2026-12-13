@@ -1,0 +1,38 @@
+{
+  "checkpoint": "CM5_drift",
+  "method": "PSI",
+  "fire_threshold": 0.25,
+  "source": "Lesson 13 export opcenter_20261202T010710254936Z: full training window vs a 20,000-alert sample of Days 16-30",
+  "features_fired": {
+    "host_cat_count": 1.444,
+    "user_cat_firstseen": 0.625
+  },
+  "psi": {
+    "host_cat_count": 1.443713,
+    "user_cat_firstseen": 0.625054,
+    "host_cat_rare": 0.068192,
+    "host_rate_dev": 0.043124,
+    "host_hr_rate": 0.029321,
+    "sev_ord": 0.00017,
+    "is_beaconing": 0.000158,
+    "is_lateral": 6.6e-05,
+    "crit_ord": 6.4e-05,
+    "is_authbrute": 6.3e-05,
+    "sev_x_crit": 5.7e-05
+  },
+  "read": "history features shift by construction after the training window (frozen training-window counts and first-seen flags); a feature-design finding, not an attack; review fresh labels before retraining",
+  "actions": [
+    "review_fresh_trusted_labels",
+    "schedule_retrain_and_clean_evaluation"
+  ],
+  "query_monitor": {
+    "stream": "scored SIEM alerts, Days 16-30, served model",
+    "requests": 65373,
+    "no_source_host_excluded": 54394,
+    "source_hours": 63840,
+    "max_per_source_hour": 3,
+    "flagged_source_hours": 0,
+    "rate_limit": 40,
+    "boundary_limit": 0.0018638730980455875
+  }
+}

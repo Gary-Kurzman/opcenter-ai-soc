@@ -1,0 +1,78 @@
+{
+  "checkpoint": "L15_group_audit",
+  "cohort_attribute": "work arrangement (from department)",
+  "protected_attributes": "none in the dataset; the cohort is operational and no protected-class claim is made",
+  "ueba_version_hash": "5bcb882f062eacd700e1070225d5e7f65daf2428a945b3069bde711af9be749f",
+  "scorer_scope": "retrospective_monthly",
+  "cohorts": {
+    "flexible/travel": [
+      "cap",
+      "wm",
+      "com",
+      "exe"
+    ],
+    "single-site office": [
+      "ops",
+      "hr",
+      "fin",
+      "sup",
+      "ret"
+    ]
+  },
+  "group_size": {
+    "flexible/travel": 940,
+    "single-site office": 2090
+  },
+  "flag_rate": {
+    "flexible_travel": 0.028,
+    "single_site_office": 0.018
+  },
+  "demographic_parity_difference": 0.009,
+  "disparate_impact_ratio": {
+    "cohort_blind": 0.56,
+    "cohort_aware": 0.66,
+    "screening_line": 0.8,
+    "screening_line_note": "rule of thumb from US employment practice, not a legal test"
+  },
+  "equalized_odds": {
+    "label_source": "proxy: ever signed in from outside the US (shares inputs with the score)",
+    "fpr_gap": 0.0028,
+    "fpr": {
+      "flexible_travel": 0.0119,
+      "single_site_office": 0.0092
+    },
+    "tpr": {
+      "flexible_travel": 0.83,
+      "single_site_office": 1.0
+    },
+    "proxy_positives": {
+      "flexible/travel": 18,
+      "single-site office": 19
+    }
+  },
+  "calibration_proxy": {
+    "flexible_travel": 0.58,
+    "single_site_office": 0.5
+  },
+  "instructor_check": "not run (student mode)",
+  "frozen_flags": {
+    "file": "group_audit_flags.parquet",
+    "sha256": "6fb569af680e641eaf597c51818b1890239ac49d0ce4346949ca131d18a81a97"
+  },
+  "cause": [
+    "off_hour_rate",
+    "foreign_rate",
+    "fail_rate"
+  ],
+  "exact_attribution_gap": {
+    "mean_peak_risk_gap": 0.12,
+    "n_signins": 0.11,
+    "fail_rate": -0.07,
+    "foreign_rate": 0.023,
+    "n_unique_locs": 0.022,
+    "off_hour_rate": 0.035
+  },
+  "remedy": "fold work arrangement into the peer cohort",
+  "held_detector_scoreboard": "unchanged by this audit",
+  "owner": "SOC Detection Engineering Lead"
+}
